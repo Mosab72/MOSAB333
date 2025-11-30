@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تحليل عقود الاعتماد الأكاديمي</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-placeholder"></div>
+                    <div class="header-text">
+                        <h1>نظام تحليل عقود الاعتماد الأكاديمي</h1>
+                        <p>المركز الوطني للتقويم والاعتماد الأكاديمي</p>
+                    </div>
+                </div>
+                <div class="header-stats">
+                    <div class="stat-box">
+                        <span class="stat-number" id="totalContracts">445</span>
+                        <span class="stat-label">إجمالي العقود</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item active" data-view="overview">
+                    <span class="nav-icon">📊</span>
+                    <span>نظرة عامة</span>
+                </li>
+                <li class="nav-item" data-view="timeline">
+                    <span class="nav-icon">📅</span>
+                    <span>الجدول الزمني</span>
+                </li>
+                <li class="nav-item" data-view="universities">
+                    <span class="nav-icon">🏛️</span>
+                    <span>الجامعات</span>
+                </li>
+                <li class="nav-item" data-view="departments">
+                    <span class="nav-icon">🏢</span>
+                    <span>الإدارات</span>
+                </li>
+                <li class="nav-item" data-view="specializations">
+                    <span class="nav-icon">📚</span>
+                    <span>التخصصات</span>
+                </li>
+                <li class="nav-item" data-view="search">
+                    <span class="nav-icon">🔍</span>
+                    <span>البحث المتقدم</span>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            
+            <!-- Overview Section -->
+            <section id="overview-section" class="content-section active">
+                <h2 class="section-title">نظرة عامة على العقود</h2>
+                
+                <!-- Summary Cards -->
+                <div class="summary-grid">
+                    <div class="summary-card card-expired">
+                        <div class="card-icon">⏰</div>
+                        <div class="card-content">
+                            <h3>منتهية أو قريبة من الانتهاء</h3>
+                            <p class="card-number" id="expiredCount">0</p>
+                            <p class="card-subtitle">تنتهي قبل نهاية 2024</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card card-h1-2025">
+                        <div class="card-icon">📌</div>
+                        <div class="card-content">
+                            <h3>تنتهي في النصف الأول 2025</h3>
+                            <p class="card-number" id="h1_2025Count">0</p>
+                            <p class="card-subtitle">يناير - يونيو 2025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card card-h2-2025">
+                        <div class="card-icon">📍</div>
+                        <div class="card-content">
+                            <h3>تنتهي في النصف الثاني 2025</h3>
+                            <p class="card-number" id="h2_2025Count">0</p>
+                            <p class="card-subtitle">يوليو - ديسمبر 2025</p>
+                        </div>
+                    </div>
+                    
+                    <div class="summary-card card-2026">
+                        <div class="card-icon">✅</div>
+                        <div class="card-content">
+                            <h3>تنتهي في 2026</h3>
+                            <p class="card-number" id="year2026Count">0</p>
+                            <p class="card-subtitle">سنة كاملة أو أكثر متبقية</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Section -->
+                <div class="charts-container">
+                    <div class="chart-box">
+                        <h3>توزيع العقود على الإدارات المختصة</h3>
+                        <div id="departmentsChart" class="chart-content"></div>
+                    </div>
+                    
+                    <div class="chart-box">
+                        <h3>توزيع حسب الدرجة العلمية</h3>
+                        <div id="degreeChart" class="chart-content"></div>
+                    </div>
+                </div>
+
+                <!-- Top Universities -->
+                <div class="top-section">
+                    <h3>أكثر 10 جامعات من حيث عدد العقود</h3>
+                    <div id="topUniversities" class="top-list"></div>
+                </div>
+            </section>
+
+            <!-- Timeline Section -->
+            <section id="timeline-section" class="content-section">
+                <h2 class="section-title">الجدول الزمني للعقود</h2>
+                
+                <div class="timeline-filters">
+                    <button class="filter-btn active" data-period="all">الكل</button>
+                    <button class="filter-btn" data-period="expired">منتهية 2024</button>
+                    <button class="filter-btn" data-period="h1-2025">النصف الأول 2025</button>
+                    <button class="filter-btn" data-period="h2-2025">النصف الثاني 2025</button>
+                    <button class="filter-btn" data-period="2026">2026 وما بعد</button>
+                </div>
+
+                <div id="timelineContent" class="timeline-content"></div>
+            </section>
+
+            <!-- Universities Section -->
+            <section id="universities-section" class="content-section">
+                <h2 class="section-title">الجامعات والكليات</h2>
+                
+                <div class="search-box">
+                    <input type="text" id="universitySearch" placeholder="ابحث عن جامعة...">
+                    <span class="search-icon">🔍</span>
+                </div>
+
+                <div id="universitiesList" class="universities-grid"></div>
+            </section>
+
+            <!-- Departments Section -->
+            <section id="departments-section" class="content-section">
+                <h2 class="section-title">الإدارات المختصة</h2>
+                <div id="departmentsList" class="departments-grid"></div>
+            </section>
+
+            <!-- Specializations Section -->
+            <section id="specializations-section" class="content-section">
+                <h2 class="section-title">التخصصات</h2>
+                
+                <div class="specialization-categories">
+                    <button class="spec-cat-btn active" data-category="all">جميع التخصصات</button>
+                    <button class="spec-cat-btn" data-category="engineering">التخصصات الهندسية وعلوم الحاسب</button>
+                    <button class="spec-cat-btn" data-category="health">التخصصات الصحية</button>
+                    <button class="spec-cat-btn" data-category="humanities">العلوم الإنسانية والتربوية</button>
+                    <button class="spec-cat-btn" data-category="islamic">العلوم الإسلامية والعربية</button>
+                    <button class="spec-cat-btn" data-category="scientific">التخصصات العلمية</button>
+                </div>
+
+                <div id="specializationsList" class="specializations-grid"></div>
+            </section>
+
+            <!-- Search Section -->
+            <section id="search-section" class="content-section">
+                <h2 class="section-title">البحث المتقدم</h2>
+                
+                <div class="advanced-search">
+                    <div class="search-row">
+                        <div class="search-field">
+                            <label>اسم البرنامج</label>
+                            <input type="text" id="searchProgram" placeholder="ابحث عن برنامج...">
+                        </div>
+                        <div class="search-field">
+                            <label>الجامعة</label>
+                            <select id="searchUniversity">
+                                <option value="">جميع الجامعات</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="search-row">
+                        <div class="search-field">
+                            <label>الإدارة المختصة</label>
+                            <select id="searchDepartment">
+                                <option value="">جميع الإدارات</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>الدرجة العلمية</label>
+                            <select id="searchDegree">
+                                <option value="">جميع الدرجات</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="search-row">
+                        <div class="search-field">
+                            <label>فترة انتهاء العقد</label>
+                            <select id="searchPeriod">
+                                <option value="">جميع الفترات</option>
+                                <option value="expired">منتهية قبل 2025</option>
+                                <option value="h1-2025">النصف الأول 2025</option>
+                                <option value="h2-2025">النصف الثاني 2025</option>
+                                <option value="2026">2026 وما بعد</option>
+                            </select>
+                        </div>
+                        <div class="search-field">
+                            <label>نسبة الإنجاز</label>
+                            <select id="searchProgress">
+                                <option value="">جميع النسب</option>
+                                <option value="0">0% - العقود الجديدة</option>
+                                <option value="5">5% - اللقاء التعريفي</option>
+                                <option value="30">30% - دراسة الوثائق</option>
+                                <option value="40">40% - زيارة التحقق</option>
+                                <option value="90">90% - زيارة فريق المراجعة</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="search-actions">
+                        <button id="searchBtn" class="btn-primary">بحث</button>
+                        <button id="resetBtn" class="btn-secondary">إعادة تعيين</button>
+                        <button id="exportBtn" class="btn-export">تصدير النتائج</button>
+                    </div>
+                </div>
+
+                <div id="searchResults" class="search-results"></div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Modal for Contract Details -->
+    <div id="contractModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2025 المركز الوطني للتقويم والاعتماد الأكاديمي - جميع الحقوق محفوظة</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
